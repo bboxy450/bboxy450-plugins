@@ -1,0 +1,26 @@
+[package]
+readme = "README.md"
+name = "bboxy450-term-data_source-gitkb"
+version = "0.2.0"
+edition = "2024"
+license-file = "LICENSE"
+repository = "https://github.com/bboxy450/bboxy450-plugins"
+authors = ["Boxy <bboxy450@gmail.com>"]
+description = "GitKB data_source plugin for bboxy450-term: source-aware documents and tasks over the hash-pinned git-kb CLI"
+build = "build.rs"
+
+# One plugin, one workspace: built on its own.
+[workspace]
+
+[dependencies]
+hashbrown = "0.17.1"
+# The plugin SDK lives in bboxy450-singularity until its next crates.io release.
+bbt-plugin-sdk = { package = "bboxy450-term-plugin-sdk", git = "https://github.com/bboxy450/bboxy450-singularity", rev = "9ff75334ba84d38e20ffbd95f5883b8438e6c6c1" }
+libc = "0.2"
+serde_json = "1"
+# GitKB parses frontmatter with this exact release; node frontmatter must match.
+serde_yaml = "=0.9.34"
+sha2 = "0.10"
+
+[build-dependencies]
+sha2 = "0.10"
